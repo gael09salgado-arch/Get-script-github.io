@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gael Panel Script</title>
+<style>
+
+body{
+    margin:0;
+    background:#0a0a0a;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.panel{
+    width:400px;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    background:#111;
+    box-shadow:0 0 20px cyan;
+    animation: rgb 5s linear infinite;
+}
+
+@keyframes rgb{
+    0%{box-shadow:0 0 20px red;}
+    25%{box-shadow:0 0 20px yellow;}
+    50%{box-shadow:0 0 20px lime;}
+    75%{box-shadow:0 0 20px cyan;}
+    100%{box-shadow:0 0 20px magenta;}
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:cyan;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#scriptBox{
+    margin-top:15px;
+    display:none;
+    background:black;
+    padding:10px;
+    border-radius:10px;
+    font-size:12px;
+    text-align:left;
+    max-height:150px;
+    overflow:auto;
+}
+
+</style>
+</head>
+<body>
+
+<div class="panel">
+    <h2>Gael Panel 💸</h2>
+
+    <a href="https://youtube.com/@stupihsalko" target="_blank">
+        <button>Ir al Canal</button>
+    </a>
+
+    <p id="waitText">Espera 10 segundos...</p>
+
+    <div id="scriptBox">
+<pre>
+-- TU SCRIPT AQUI
+print("Gael Panel Loaded")
+</pre>
+    </div>
+</div>
+
+<script>
+let time = 10;
+let waitText = document.getElementById("waitText");
+let scriptBox = document.getElementById("scriptBox");
+
+let interval = setInterval(()=>{
+    time--;
+    waitText.innerText = "Espera " + time + " segundos...";
+    if(time <= 0){
+        clearInterval(interval);
+        waitText.innerText = "Script Desbloqueado ✅";
+        scriptBox.style.display = "block";
+    }
+},1000);
+</script>
+
+</body>
+</html>
